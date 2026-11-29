@@ -1,2 +1,11 @@
-# cpu-zamanlayici-simulasyonu
-cpu zamanlayıcı simülasyonu 
+CPU Süreç Zamanlayıcı Simülasyonu (CPU Process Scheduler)Bu proje, Algoritma ve Programlama dersi kapsamında tek çekirdekli bir işletim sistemi CPU zamanlayıcısının davranışını C dilinde simüle etmek amacıyla geliştirilmiştir. Program gerçek süreçler oluşturmak yerine zaman sayacı ve paralel diziler kullanarak FCFS, SJF (kesintisiz) ve Round Robin algoritmalarını çalıştırır, Gantt şemalarını üretir ve ortalama bekleme sürelerini karşılaştırır.Proje Kısıtlamaları ve Teknik ÖzelliklerStandart Kütüphane: Yalnızca <stdio.h> kullanılmıştır.Bellek ve Veri Yapıları: struct, malloc/free ve gereksiz global değişkenler kullanılmamıştır; tüm süreç ve Gantt şeması verileri paralel dizilerde tutulur.Fonksiyon Tasarımı:Algoritmalar arası veri karışmasını önlemek için her çalıştırma öncesinde durum sıfırlanır (reset_simulation_state).Ortalama bekleme ve ortalama dönüş süreleri tek fonksiyondan iki ayrı çıktı döndürebilmek amacıyla double * pointer parametreler ile aktarılır (compute_metrics).static lokal değişken kullanılarak sıfırlama çağrılarının yaşam döngüsü takip edilir.Desteklenen AlgoritmalarFCFS (First Come First Served): Süreçleri geliş zamanına göre (eşitlikte küçük süreç numarasına göre) kesintisiz çalıştırır.SJF (Shortest Job First — Kesintisiz): CPU boşaldığında o ana kadar gelmiş ve tamamlanmamış süreçler arasından CPU süresi en kısa olanı seçer (eşitlikte erken geliş zamanı, ardından küçük süreç numarası önceliklidir).Round Robin (Tur Tabanlı): Süreçleri $P_1, P_2, \dots, P_n$ sırasında dairesel olarak dolaşır ve her hazır sürece en fazla quantum süresi kadar CPU verir. Bir turda hiçbir süreç çalışmazsa CPU boşta (BOS) ilerletilir.Derleme ve ÇalıştırmaTerminal üzerinde gcc derleyicisi ile aşağıdaki komutlar kullanılarak program derlenebilir ve çalıştırılabilir:gcc -Wall -Wextra -std=c11 zamanlayici.c -o zamanlayici
+./zamanlayici
+Örnek Girdi ve ÇıktıGirdi:Surec sayisini girin (1-50): 4
+P1 gelis zamani ve CPU suresi: 0 6
+P2 gelis zamani ve CPU suresi: 2 3
+P3 gelis zamani ve CPU suresi: 4 2
+P4 gelis zamani ve CPU suresi: 15 4
+Round Robin zaman dilimi (quantum): 2
+Karşılaştırma Özeti:FCFS: 2.25 | SJF: 2.00 | Round Robin: 2.25
+En dusuk ortalama bekleme suresi: SJF (2.00)
+Grup Üyeleri: Üye 1 — Arda Özdoğan
